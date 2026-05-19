@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pokemon Memory Game</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script src="js/index.js"></script>
+</head>
+
+<body>
+  <header id="header">
+    <h1 id="title">Pokemon Memory Game</h1>
+    <div id="controls">
+      <div id="difficulty-controls">
+        <label for="difficulty">Difficulty:</label>
+        <select id="difficulty">
+          <option value="easy">Easy (3 pairs)</option>
+          <option value="medium" selected>Medium (6 pairs)</option>
+          <option value="hard">Hard (9 pairs)</option>
+        </select>
+      </div>
+      <div id="theme-controls">
+        <label for="theme">Theme:</label>
+        <select id="theme">
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </div>
+      <div id="button-controls">
+        <button id="start-btn">Start</button>
+        <button id="reset-btn">Reset</button>
+        <button id="powerup-btn" title="Peek at all cards for 2 seconds!">Power-Up: Peek</button>
+      </div>
+    </div>
+    <div id="status">
+      <span id="clicks-display">Clicks: 0</span>
+      <span id="pairs-matched-display">Matched: 0</span>
+      <span id="pairs-left-display">Left: 0</span>
+      <span id="total-pairs-display">Total: 0</span>
+      <span id="timer-display">Time: 0s</span>
+    </div>
+  </header>
+
+  <main>
+    <div id="message-overlay" class="hidden">
+      <div id="message-box">
+        <h2 id="message-text"></h2>
+        <button id="message-close-btn">Play Again</button>
+      </div>
+    </div>
+    <div id="game_grid"></div>
+  </main>
+</body>
+
+</html>

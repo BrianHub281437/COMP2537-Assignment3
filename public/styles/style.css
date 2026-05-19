@@ -1,0 +1,404 @@
+/* ===== CSS Variables for Themes ===== */
+[data-theme="light"] {
+  --bg-color: #f0f4f8;
+  --header-bg: #e53935;
+  --header-text: #ffffff;
+  --card-bg: #ffffff;
+  --card-border: #ddd;
+  --card-shadow: rgba(0, 0, 0, 0.15);
+  --text-color: #333;
+  --grid-bg: #e8edf2;
+  --grid-border: #cc3333;
+  --btn-bg: #ffcb05;
+  --btn-text: #333;
+  --btn-hover: #e6b800;
+  --btn-start-bg: #4caf50;
+  --btn-start-hover: #43a047;
+  --btn-reset-bg: #f44336;
+  --btn-reset-hover: #e53935;
+  --btn-powerup-bg: #9c27b0;
+  --btn-powerup-hover: #7b1fa2;
+  --status-bg: rgba(255, 255, 255, 0.15);
+  --overlay-bg: rgba(0, 0, 0, 0.6);
+  --message-bg: #ffffff;
+  --message-text: #333;
+  --select-bg: #fff;
+  --select-text: #333;
+  --label-color: rgba(255, 255, 255, 0.9);
+}
+
+[data-theme="dark"] {
+  --bg-color: #1a1a2e;
+  --header-bg: #16213e;
+  --header-text: #e0e0e0;
+  --card-bg: #2a2a4a;
+  --card-border: #444;
+  --card-shadow: rgba(0, 0, 0, 0.4);
+  --text-color: #e0e0e0;
+  --grid-bg: #0f3460;
+  --grid-border: #e94560;
+  --btn-bg: #e94560;
+  --btn-text: #fff;
+  --btn-hover: #c73650;
+  --btn-start-bg: #00c853;
+  --btn-start-hover: #00a844;
+  --btn-reset-bg: #ff5252;
+  --btn-reset-hover: #e04848;
+  --btn-powerup-bg: #bb86fc;
+  --btn-powerup-hover: #9a67db;
+  --status-bg: rgba(255, 255, 255, 0.1);
+  --overlay-bg: rgba(0, 0, 0, 0.75);
+  --message-bg: #16213e;
+  --message-text: #e0e0e0;
+  --select-bg: #2a2a4a;
+  --select-text: #e0e0e0;
+  --label-color: rgba(224, 224, 224, 0.9);
+}
+
+/* ===== Reset & Base ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  min-height: 100vh;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+/* ===== Header ===== */
+#header {
+  background-color: var(--header-bg);
+  color: var(--header-text);
+  padding: 15px 20px;
+  text-align: center;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+#title {
+  font-family: 'Fredoka One', cursive;
+  font-size: 2rem;
+  margin-bottom: 12px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  letter-spacing: 1px;
+}
+
+/* ===== Controls ===== */
+#controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+#controls label {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--label-color);
+  margin-right: 5px;
+}
+
+#controls select {
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--card-border);
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  background-color: var(--select-bg);
+  color: var(--select-text);
+  cursor: pointer;
+}
+
+/* ===== Buttons ===== */
+button {
+  padding: 8px 18px;
+  border: none;
+  border-radius: 8px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+button:hover {
+  transform: translateY(-1px);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+#start-btn {
+  background-color: var(--btn-start-bg);
+  color: #fff;
+}
+
+#start-btn:hover {
+  background-color: var(--btn-start-hover);
+}
+
+#reset-btn {
+  background-color: var(--btn-reset-bg);
+  color: #fff;
+}
+
+#reset-btn:hover {
+  background-color: var(--btn-reset-hover);
+}
+
+#powerup-btn {
+  background-color: var(--btn-powerup-bg);
+  color: #fff;
+}
+
+#powerup-btn:hover {
+  background-color: var(--btn-powerup-hover);
+}
+
+#powerup-btn.used {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+#button-controls {
+  display: flex;
+  gap: 10px;
+}
+
+/* ===== Status Bar ===== */
+#status {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  background-color: var(--status-bg);
+  padding: 8px 16px;
+  border-radius: 8px;
+}
+
+#status span {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+/* ===== Main ===== */
+main {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 30px 20px;
+  position: relative;
+}
+
+/* ===== Game Grid ===== */
+#game_grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  max-width: 900px;
+  width: 100%;
+  padding: 20px;
+  background-color: var(--grid-bg);
+  border: 3px solid var(--grid-border);
+  border-radius: 16px;
+  box-shadow: 0 4px 20px var(--card-shadow);
+  min-height: 200px;
+  transition: background-color 0.3s, border-color 0.3s;
+}
+
+/* ===== Cards ===== */
+.card {
+  width: 130px;
+  height: 180px;
+  position: relative;
+  perspective: 1000px;
+  cursor: pointer;
+}
+
+.card_inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  -webkit-transform-style: preserve-3d;
+  transform-style: preserve-3d;
+}
+
+.front_face,
+.back_face {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px var(--card-shadow);
+  overflow: hidden;
+  transition: transform 0.6s;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.front_face {
+  transform: rotateY(180deg);
+  background-color: var(--card-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+}
+
+.back_face {
+  z-index: 2;
+  transform: rotateY(0deg);
+}
+
+.card.flip .front_face {
+  transform: rotateY(0deg);
+}
+
+.card.flip .back_face {
+  transform: rotateY(180deg);
+}
+
+.front_face img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.back_face {
+  background: linear-gradient(135deg, #3b4cca, #ff0000);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.back_face img {
+  width: 80%;
+  height: 80%;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+.card.matched {
+  cursor: default;
+}
+
+.card.matched .card_inner {
+  opacity: 0.7;
+}
+
+/* ===== Message Overlay ===== */
+#message-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--overlay-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  transition: opacity 0.3s;
+}
+
+#message-overlay.hidden {
+  display: none;
+}
+
+#message-box {
+  background-color: var(--message-bg);
+  color: var(--message-text);
+  padding: 40px 50px;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  max-width: 450px;
+}
+
+#message-box h2 {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.8rem;
+  margin-bottom: 20px;
+}
+
+#message-close-btn {
+  background-color: var(--btn-start-bg);
+  color: #fff;
+  padding: 10px 30px;
+  font-size: 1rem;
+}
+
+#message-close-btn:hover {
+  background-color: var(--btn-start-hover);
+}
+
+/* ===== Win/Lose specific ===== */
+.win-message {
+  color: #4caf50;
+}
+
+.lose-message {
+  color: #f44336;
+}
+
+/* ===== Loading State ===== */
+#game_grid.loading::after {
+  content: "Loading Pokemon...";
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.3rem;
+  color: var(--text-color);
+  opacity: 0.6;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  #title {
+    font-size: 1.5rem;
+  }
+
+  #controls {
+    gap: 10px;
+  }
+
+  .card {
+    width: 100px;
+    height: 140px;
+  }
+
+  #status {
+    gap: 10px;
+  }
+
+  #status span {
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .card {
+    width: 80px;
+    height: 110px;
+  }
+
+  #button-controls {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
