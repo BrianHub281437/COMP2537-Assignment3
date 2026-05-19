@@ -68,7 +68,7 @@ function createCards(pokemonList) {
             <img src="${pokemon.image}" alt="${pokemon.name}">
           </div>
           <div class="back_face">
-            <img src="images/back.webp" alt="Card Back">
+            <img src="public/images/back.webp" alt="Card Back">
           </div>
         </div>
       </div>
